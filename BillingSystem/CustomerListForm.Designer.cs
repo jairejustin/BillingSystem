@@ -186,7 +186,7 @@
             // btnAnalytics
             // 
             btnAnalytics.BackColor = Color.FromArgb(189, 215, 238);
-            btnAnalytics.Location = new Point(752, 53);
+            btnAnalytics.Location = new Point(752, 60);
             btnAnalytics.Name = "btnAnalytics";
             btnAnalytics.Size = new Size(126, 44);
             btnAnalytics.TabIndex = 4;
@@ -197,7 +197,7 @@
             // btnExportExcel
             // 
             btnExportExcel.BackColor = Color.FromArgb(189, 215, 238);
-            btnExportExcel.Location = new Point(752, 153);
+            btnExportExcel.Location = new Point(752, 160);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(126, 44);
             btnExportExcel.TabIndex = 5;
@@ -208,7 +208,7 @@
             // btnExportPdf
             // 
             btnExportPdf.BackColor = Color.FromArgb(189, 215, 238);
-            btnExportPdf.Location = new Point(752, 103);
+            btnExportPdf.Location = new Point(752, 110);
             btnExportPdf.Name = "btnExportPdf";
             btnExportPdf.Size = new Size(126, 44);
             btnExportPdf.TabIndex = 6;
@@ -219,7 +219,7 @@
             // btnAuditLog
             // 
             btnAuditLog.BackColor = Color.FromArgb(189, 215, 238);
-            btnAuditLog.Location = new Point(505, 411);
+            btnAuditLog.Location = new Point(752, 210);
             btnAuditLog.Name = "btnAuditLog";
             btnAuditLog.Size = new Size(126, 44);
             btnAuditLog.TabIndex = 7;
@@ -279,7 +279,7 @@
             // btnChangePassword
             // 
             btnChangePassword.BackColor = Color.FromArgb(189, 215, 238);
-            btnChangePassword.Location = new Point(752, 253);
+            btnChangePassword.Location = new Point(752, 260);
             btnChangePassword.Name = "btnChangePassword";
             btnChangePassword.Size = new Size(126, 61);
             btnChangePassword.TabIndex = 10;
@@ -290,7 +290,7 @@
             // btnViewBilling
             // 
             btnViewBilling.BackColor = Color.FromArgb(189, 215, 238);
-            btnViewBilling.Location = new Point(752, 320);
+            btnViewBilling.Location = new Point(505, 411);
             btnViewBilling.Name = "btnViewBilling";
             btnViewBilling.Size = new Size(126, 44);
             btnViewBilling.TabIndex = 11;
