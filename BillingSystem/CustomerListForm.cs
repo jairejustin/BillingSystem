@@ -29,6 +29,7 @@ namespace BillingSystem
         // 0 means no customer is currently selected.
         private int _selectedCustomerId = 0;
         private bool _canEdit = true;
+        private bool _loggingOut = false;   
 
         public CustomerListForm()
         {
@@ -374,11 +375,35 @@ namespace BillingSystem
             }
         }
 
+        private void CustomerListForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            // Closed with the X rather than Logout: end the whole application
+            if (!_loggingOut)
+                Application.Exit();
+        }
         private void btnLogout_Click(object sender, EventArgs e)
         {
+            // 1. Record the logout BEFORE clearing the session,
+            //    because the log needs the user's details
             AuditLogger.Log("LOGOUT",
-            $"{AppSession.CurrentFullName} ({AppSession.CurrentRole}) logged out.");
+                $"{AppSession.CurrentFullName} ({AppSession.CurrentRole}) logged out.");
+
+            // 2. Forget who was logged in
             AppSession.Clear();
+
+            // 3. The Login Form was only hidden when you logged in, so find it and show it again
+            foreach (Form form in Application.OpenForms)
+            {
+                if (form is LoginForm loginForm)
+                {
+                    loginForm.ResetForNewLogin();
+                    loginForm.Show();
+                    break;
+                }
+            }
+
+            // 4. Close the Customer List
+            this.Close();
         }
 
         private void btnExportPdf_Click(object sender, EventArgs e)
@@ -555,21 +580,20 @@ namespace BillingSystem
         // Call this inside CustomerListForm_Load after ApplyPermissions()
         private void InitStatusStrip()
         {
-            lblStatusUser.Text =
-                $"User: {AppSession.CurrentFullName}  |  Role: {AppSession.CurrentRole}";
+            lblStatusUser.Text = $"User: {AppSession.CurrentFullName}  |  Role: {AppSession.CurrentRole}";
             UpdateClock();
         }
 
         private void UpdateClock()
         {
-            lblStatusTime.Text = DateTime.Now.ToString("dddd, MMMM dd yyyy   hh:mm:ss tt");
+            lblStatusTime.Text = DateTime.Now.ToString("dddd, MMMM dd yyyy hh:mm:ss tt");
         }
-
+        
         private void statusTimer_Tick(object sender, EventArgs e)
         {
             UpdateClock();
         }
-
+        
 
 
         private void ApplyTheme()
@@ -657,6 +681,16 @@ namespace BillingSystem
             // Open the history form and pass ONLY the ID
             frmBillingHistory historyForm = new frmBillingHistory(customerId);
             historyForm.ShowDialog(this);
+        }
+
+        private void lblStatusUser_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void StatusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
         }
     }
 }

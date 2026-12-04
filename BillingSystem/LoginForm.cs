@@ -13,6 +13,12 @@ namespace BillingSystem
             InitializeComponent();
         }
 
+        public void ResetForNewLogin()
+        {
+            txtUsername.Clear();
+            txtPassword.Clear();
+            txtUsername.Focus();
+        }
         private void LoginForm_Load(object sender, EventArgs e)
         {
             // Test the database connection when the form opens.

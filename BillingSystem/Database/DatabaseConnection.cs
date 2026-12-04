@@ -10,10 +10,10 @@ namespace BillingSystem.Database
     public class DatabaseConnection
     {
         // Connection string settings — update Password if needed
-        private const string SERVER = "127.0.0.1";
+        private const string SERVER = "10.60.78.202";
         private const string DATABASE = "BillingDB";
-        private const string UID = "root";
-        private const string PASSWORD = "App_Dev_2026";  // Add your MySQL password here
+        private const string UID = "billing_user";
+        private const string PASSWORD = "BillingPass123!"; // Add your MySQL password here
 
         private static string ConnectionString =>
             $"server={SERVER};database={DATABASE};uid={UID};pwd={PASSWORD};";
